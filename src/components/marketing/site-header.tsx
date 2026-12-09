@@ -73,9 +73,9 @@ export function SiteHeader({ contact }: { contact: BusinessContact }) {
   }
 
   return (
-    <header className="sticky top-0 z-(--z-header) border-b border-line/70 bg-surface/85 backdrop-blur-md">
+    <header className="sticky top-0 z-(--z-header) border-b border-line bg-surface">
       <div className="container-page">
-        <div className="flex h-(--header-height) items-center justify-between gap-6">
+        <div className="flex h-(--header-height) items-center justify-between gap-3 sm:gap-6">
           <Link
             href="/"
             className="group flex items-center gap-2.5 rounded-sm"
@@ -162,8 +162,10 @@ export function SiteHeader({ contact }: { contact: BusinessContact }) {
               Sign in
             </Link>
 
-            <Link href="/request" className={buttonClasses({ size: "sm" })}>
-              Request a job
+            {/* "Request" alone on the narrowest phones, so the menu button
+                is not pushed off a 320px screen. */}
+            <Link href="/request" className={cn(buttonClasses({ size: "sm" }), "max-[359px]:px-3")}>
+              Request<span className="max-[359px]:hidden">&nbsp;a job</span>
             </Link>
 
             <button

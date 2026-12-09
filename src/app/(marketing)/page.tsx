@@ -5,7 +5,6 @@ import {
   ArrowRightIcon,
   CheckIcon,
   ClockIcon,
-  PhoneIcon,
   SealCheckIcon,
   ShieldCheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -13,7 +12,6 @@ import { buttonClasses } from "@/components/ui/button";
 import { BeforeAfter } from "@/components/marketing/before-after";
 import { GoogleReviewsSection } from "@/components/marketing/google-reviews";
 import { getGoogleReviews } from "@/lib/google-reviews";
-import { ServiceIcon } from "@/components/service-icon";
 import { business } from "@/lib/site";
 import { getServices } from "@/lib/services";
 import { getBusiness } from "@/lib/business";
@@ -69,7 +67,7 @@ export default async function HomePage() {
     getServices(),
   ]);
 
-  const [lead, ...rest] = services;
+  const [lead] = services;
 
   // Anonymous client on purpose — see src/lib/supabase/public.ts.
   const supabase = createPublicClient();
@@ -104,80 +102,46 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------------------------------------------------------------
-          Hero. A real job, lightly shaded so the words read. On first load
-          the photograph settles and the words land in reading order. The
-          imagery is the credibility: a plumber's site that shows no actual
-          work is asking to be distrusted.
+          Hero. The words on white, then the number painted on a red band,
+          then a real job shown at full brightness. It used to be the
+          photograph darkened under a gradient with the words on top: the
+          stock hero of every trade template, and it hid the work.
           --------------------------------------------------------------- */}
-      <section className="relative isolate overflow-hidden">
-        <Image
-          src="/images/work-33.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="animate-settle -z-10 object-cover"
-        />
-
-        {/* Scrim tinted from the palette's ink, not neutral black, so the
-            photograph belongs to the page rather than sitting on top of it. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,color-mix(in_srgb,var(--color-scrim)_90%,transparent)_0%,color-mix(in_srgb,var(--color-scrim)_74%,transparent)_40%,color-mix(in_srgb,var(--color-scrim)_30%,transparent)_70%,color-mix(in_srgb,var(--color-scrim)_8%,transparent)_100%)]"
-        />
-
+      <section className="bg-surface">
         <div className="container-page">
-          <div className="flex min-h-[max(34rem,72dvh)] flex-col justify-center py-20 md:py-28">
-            <div className="hero-in max-w-2xl">
-              <p className="flex items-center gap-2.5 font-display text-lg font-semibold text-ink-inverse-strong">
+          <div className="hero-in grid grid-cols-[minmax(0,1fr)] gap-8 pb-10 pt-12 md:pb-14 md:pt-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+            <div>
+              <p className="flex items-center gap-2.5 font-display text-lg font-semibold text-ink">
                 <SealCheckIcon size={19} weight="fill" className="text-accent" aria-hidden="true" />
                 Est. {business.established} · Gas Safe registered
               </p>
 
-              <h1 className="mt-4 font-display text-[clamp(2.6rem,7.5vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.015em] text-white">
-                Plumbers and builders you can actually get hold of.
+              <h1 className="mt-4 font-display text-[clamp(2.6rem,7.5vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.015em] text-ink [overflow-wrap:break-word] hyphens-auto">
+                Plumbers and builders you can actually get hold&nbsp;of.
               </h1>
+            </div>
 
-              <p className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-ink-inverse-muted sm:text-lg">
+            <div>
+              <p className="text-[1.0625rem] leading-relaxed text-ink-muted sm:text-lg">
                 We work across Nottingham. Send a photo of the problem and we will tell
                 you what it needs and what it costs, before anyone comes out.
               </p>
 
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href="/request"
-                  className={buttonClasses({ size: "lg" })}
-                >
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Link href="/request" className={cn(buttonClasses({ size: "lg" }), "whitespace-normal text-center")}>
                   Describe the problem
                   <ArrowRightIcon size={19} weight="bold" aria-hidden="true" />
                 </Link>
-
-                <a
-                  href={contact.phoneHref}
-                  className={cn(
-                    buttonClasses({ variant: "secondary", size: "lg" }),
-                    "border-white/25 bg-white/10 text-white backdrop-blur-sm",
-                    "hover:border-white/40 hover:bg-white/20",
-                  )}
-                >
-                  <PhoneIcon size={19} weight="fill" aria-hidden="true" />
-                  <span className="tabular">{contact.phone}</span>
-                </a>
               </div>
 
-              <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-2.5">
+              <ul className="mt-7 flex flex-col gap-2">
                 {[
                   "Same-day emergency call-outs",
                   "Written quotes, no verbal guesses",
                   "Worcester & Bosch accredited",
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-ink-inverse-muted">
-                    <CheckIcon
-                      size={16}
-                      weight="bold"
-                      className="shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
+                  <li key={item} className="flex items-center gap-2 text-[0.9375rem] font-medium text-ink">
+                    <CheckIcon size={16} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />
                     {item}
                   </li>
                 ))}
@@ -189,21 +153,32 @@ export default async function HomePage() {
 
       {/* ---------------------------------------------------------------
           The number, painted on like a van door. It is what most visitors
-          came for, so it is the biggest thing after the photograph.
+          came for, so it is the biggest thing on the page.
           --------------------------------------------------------------- */}
       <section aria-label="Phone" className="overflow-hidden bg-accent text-white">
         <div className="container-page flex flex-col gap-1.5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-6">
-          <p className="sign text-[0.7rem] tracking-[0.16em] text-white">
-            Plumbing · Heating · Building
+          <p className="text-[1.0625rem] font-semibold text-white">
+            Plumbing, heating and building, since {business.established}
           </p>
           <a
             href={contact.phoneHref}
-            className="sign animate-pull-up tabular whitespace-nowrap text-[clamp(1.75rem,7.6vw,3.25rem)] leading-none text-white [animation-delay:500ms] hover:underline hover:decoration-2 hover:underline-offset-8"
+            className="sign animate-pull-up tabular whitespace-nowrap text-[clamp(1.4rem,8.2vw,3.25rem)] leading-none text-white [animation-delay:300ms] hover:underline hover:decoration-2 hover:underline-offset-8"
           >
             {contact.phone}
           </a>
         </div>
       </section>
+
+      <div className="relative h-[clamp(16rem,52vw,34rem)] overflow-hidden border-b border-line">
+        <Image
+          src="/images/work-33.webp"
+          alt="A recent Carrdenzy job"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
 
       {/* ---------------------------------------------------------------
           Straight into the enquiry. Someone whose boiler died an hour ago
@@ -242,9 +217,8 @@ export default async function HomePage() {
       </section>
 
       {/* ---------------------------------------------------------------
-          Services. Deliberately NOT three equal cards in a row — the lead
-          service takes a wide tile with imagery, the rest sit in a
-          narrower grid. Asymmetry is the point.
+          Services: one real job beside the full list, ruled like a price
+          board, so every service is one tap and nothing is a card.
           --------------------------------------------------------------- */}
       <section className="section-y" id="services">
         <div className="container-page">
@@ -266,107 +240,52 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="reveal mt-12 grid gap-4 lg:grid-cols-3">
-            {lead ? (
-              <Link
-                href={`/services/${lead.slug}`}
-                className={cn(
-                  "group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-xl",
-                  "p-7 lg:col-span-2 lg:row-span-2 lg:min-h-[30rem]",
-                  "transition-transform duration-300 [transition-timing-function:var(--ease-standard)]",
-                  "hover:-translate-y-1",
-                )}
-              >
+          {/* A real job beside a plain ruled list. Was a bento of rounded cards
+              with tinted icon tiles, the most common shape of a generated
+              services section. */}
+          <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+            <figure className="m-0">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line lg:aspect-[4/5]">
                 <Image
                   src="/images/work-feature.webp"
-                  alt=""
+                  alt="A recent Carrdenzy job"
                   fill
-                  sizes="(min-width: 1024px) 66vw, 100vw"
-                  className="-z-10 object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-soft)] group-hover:scale-105"
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-scrim)_92%,transparent)_10%,color-mix(in_srgb,var(--color-scrim)_55%,transparent)_45%,color-mix(in_srgb,var(--color-scrim)_15%,transparent)_100%)]"
-                />
+              </div>
+              {lead ? (
+                <figcaption className="mt-3 text-sm text-ink-subtle">
+                  {lead.name}: {lead.blurb}
+                </figcaption>
+              ) : null}
+            </figure>
 
-                <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-white">
-                  <ServiceIcon name={lead.icon} size={24} weight="fill" />
-                </span>
-
-                <h3 className="mt-5 font-display text-heading text-white">{lead.name}</h3>
-
-                <p className="mt-2 max-w-md leading-relaxed text-ink-inverse-muted">{lead.blurb}</p>
-
-                <span className="mt-5 inline-flex items-center gap-2 font-medium text-white">
-                  See what this covers
-                  <ArrowRightIcon
-                    size={17}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </span>
-              </Link>
-            ) : null}
-
-            {rest.slice(0, 5).map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                className={cn(
-                  "group flex flex-col rounded-xl border border-line bg-surface-raised p-6",
-                  "shadow-subtle transition-[border-color,box-shadow,transform] duration-200",
-                  "[transition-timing-function:var(--ease-standard)]",
-                  "hover:-translate-y-0.5 hover:border-line-strong hover:shadow-float",
-                )}
-              >
-                <span className="flex size-10 items-center justify-center rounded-md bg-accent-soft text-accent">
-                  <ServiceIcon name={service.icon} size={21} />
-                </span>
-
-                <h3 className="mt-4 font-display text-subheading text-ink">{service.name}</h3>
-
-                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-muted">
-                  {service.blurb}
-                </p>
-
-                {/* Pinned to the bottom so the arrows form one clean line
-                    across the row regardless of how long the blurb runs. */}
-                <span className="mt-auto flex items-center gap-1.5 pt-5 text-sm font-medium text-accent">
-                  More
-                  <ArrowRightIcon
-                    size={15}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="reveal mt-4 grid gap-4 sm:grid-cols-2">
-            {rest.slice(5).map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                className={cn(
-                  "group flex items-center gap-3.5 rounded-lg border border-line bg-surface-raised p-5",
-                  "transition-[border-color,background-color] duration-200",
-                  "[transition-timing-function:var(--ease-standard)]",
-                  "hover:border-line-strong hover:bg-surface",
-                )}
-              >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent">
-                  <ServiceIcon name={service.icon} size={21} />
-                </span>
-
-                <span className="min-w-0">
-                  <span className="block font-medium text-ink">{service.name}</span>
-                  <span className="mt-0.5 block text-sm text-ink-muted">{service.blurb}</span>
-                </span>
-              </Link>
-            ))}
+            <ul className="border-t-2 border-ink">
+              {services.map((service) => (
+                <li key={service.slug} className="border-b border-line">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="group flex items-start justify-between gap-4 py-5"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-display text-subheading text-ink group-hover:text-accent">
+                        {service.name}
+                      </span>
+                      <span className="mt-1 block text-[0.9375rem] leading-relaxed text-ink-muted">
+                        {service.blurb}
+                      </span>
+                    </span>
+                    <ArrowRightIcon
+                      size={20}
+                      weight="bold"
+                      aria-hidden="true"
+                      className="mt-1.5 shrink-0 text-accent transition-transform duration-200 [transition-timing-function:var(--ease-standard)] group-hover:translate-x-1"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -378,8 +297,8 @@ export default async function HomePage() {
       <section className="bg-surface-sunken">
         <div className="container-page section-y">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-            <div className="reveal relative">
-              <div className="overflow-hidden rounded-xl shadow-lifted">
+            <div className="relative">
+              <div className="overflow-hidden rounded-md border border-line">
                 <Image
                   src="/images/work-05.webp"
                   alt="A Carrdenzy engineer working on a domestic heating system"
@@ -390,16 +309,6 @@ export default async function HomePage() {
                 />
               </div>
 
-              {/* Overlapping panel — depth through layering rather than
-                  everything sitting flat side by side. */}
-              <div className="relative z-10 -mt-10 ml-6 max-w-xs rounded-lg bg-accent p-6 text-white shadow-lifted sm:-mt-14 sm:ml-10">
-                <p className="sign text-[2.5rem] leading-none">
-                  {new Date().getFullYear() - business.established}
-                </p>
-                <p className="mt-1.5 text-sm leading-snug text-white/85">
-                  years working on Nottingham&apos;s pipework, boilers and buildings
-                </p>
-              </div>
             </div>
 
             <div>
@@ -407,22 +316,21 @@ export default async function HomePage() {
                 You are told what it needs, not what is easiest to sell you.
               </h2>
 
-              <p className="container-prose mt-5 leading-relaxed text-ink-muted">
+              <p className="mt-4 font-semibold text-accent">
+                Working on Nottingham&apos;s pipework, boilers and buildings since {business.established}.
+              </p>
+
+              <p className="container-prose mt-4 leading-relaxed text-ink-muted">
                 A locked-out boiler is not automatically a new boiler. We find the fault
                 first and quote second, in writing, with the parts and the labour listed
                 separately. If a repair will hold for another five years, we will say so.
                 If it will not, we will say that too.
               </p>
 
-              <ul className="mt-8 flex flex-col gap-3">
+              <ul className="mt-8 border-t border-line-strong">
                 {business.credentials.map((credential) => (
-                  <li key={credential} className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-positive-soft text-positive"
-                    >
-                      <CheckIcon size={14} weight="bold" />
-                    </span>
+                  <li key={credential} className="flex items-center gap-3 border-b border-line py-3">
+                    <CheckIcon size={18} weight="bold" className="shrink-0 text-accent" aria-hidden="true" />
                     <span className="font-medium text-ink">{credential}</span>
                   </li>
                 ))}
@@ -571,7 +479,7 @@ export default async function HomePage() {
 
               <a
                 href={contact.phoneHref}
-                className="sign tabular mt-5 block whitespace-nowrap text-[clamp(1.75rem,7.6vw,3.5rem)] leading-none text-white hover:underline hover:decoration-2 hover:underline-offset-8"
+                className="sign tabular mt-5 block whitespace-nowrap text-[clamp(1.4rem,8.2vw,3.5rem)] leading-none text-white hover:underline hover:decoration-2 hover:underline-offset-8"
               >
                 {contact.phone}
               </a>

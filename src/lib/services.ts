@@ -36,6 +36,17 @@ export async function getServiceBySlug(slug: string): Promise<ServiceDefinition 
   return (await getServices()).find((service) => service.slug === slug);
 }
 
+/**
+ * The clip-art figures the site started with (a cartoon plumber, a flame, a
+ * heater). Rows still pointing at one of these get the real job photo from
+ * src/lib/site.ts instead; anything the owner uploads in Settings still wins.
+ */
+const STOCK_ILLUSTRATIONS = new Set(
+  ["plumber", "gas-fuel", "heater", "plumbing", "electrician", "wall", "house", "extension", "foreman", "pipe"].map(
+    (name) => `/images/${name}.webp`,
+  ),
+);
+
 function toDefinition(row: Service): ServiceDefinition {
   const fallback = fallbackServices.find((service) => service.slug === row.slug);
   return {
@@ -47,8 +58,9 @@ function toDefinition(row: Service): ServiceDefinition {
     examples: row.examples?.length ? row.examples : (fallback?.examples ?? []),
     fromPrice: row.from_price?.trim() || undefined,
     icon: row.icon || "Wrench",
-    image: row.image_path
-      ? portfolioImageUrl(row.image_path)
-      : (fallback?.image ?? "/images/work-33.webp"),
+    image:
+      row.image_path && !STOCK_ILLUSTRATIONS.has(row.image_path)
+        ? portfolioImageUrl(row.image_path)
+        : (fallback?.image ?? "/images/work-33.webp"),
   };
 }

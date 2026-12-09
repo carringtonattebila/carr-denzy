@@ -60,7 +60,7 @@ export default async function RequestPage({
       : undefined;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-surface-sunken">
+    <div className="site flex min-h-dvh flex-col bg-surface-sunken">
       <header className="border-b border-line bg-surface-raised">
         <div className="container-page flex h-(--header-height) items-center justify-between gap-4">
           <Link
@@ -93,7 +93,6 @@ export default async function RequestPage({
       <main id="main" className="flex-1">
         <div className="container-page py-10 md:py-14">
           <div className="mx-auto max-w-2xl">
-            <p className="text-label uppercase text-accent">Request a job</p>
 
             <h1 className="mt-3 font-display text-title text-ink">
               {service ? service.name : "Tell us what has gone wrong."}

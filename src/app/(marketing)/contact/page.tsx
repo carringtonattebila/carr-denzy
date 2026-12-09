@@ -53,13 +53,13 @@ export default async function ContactPage() {
               <a
                 href={contact.phoneHref}
                 className={cn(
-                  "flex items-start gap-4 rounded-xl border border-line bg-surface-raised p-5",
+                  "flex items-start gap-4 border-b border-line py-5",
                   "shadow-subtle transition-[border-color,box-shadow,transform] duration-200",
                   "[transition-timing-function:var(--ease-standard)]",
                   "hover:-translate-y-0.5 hover:border-accent hover:shadow-float",
                 )}
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-white">
+                <span className="flex size-6 shrink-0 items-center justify-center text-accent">
                   <PhoneIcon size={22} weight="fill" aria-hidden="true" />
                 </span>
 
@@ -77,13 +77,13 @@ export default async function ContactPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
-                    "flex items-start gap-4 rounded-xl border border-line bg-surface-raised p-5",
+                    "flex items-start gap-4 border-b border-line py-5",
                     "shadow-subtle transition-[border-color,box-shadow,transform] duration-200",
                     "[transition-timing-function:var(--ease-standard)]",
                     "hover:-translate-y-0.5 hover:border-accent hover:shadow-float",
                   )}
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white">
+                  <span className="flex size-6 shrink-0 items-center justify-center text-[#128C7E]">
                     <WhatsappLogoIcon size={24} weight="fill" aria-hidden="true" />
                   </span>
 
@@ -99,13 +99,13 @@ export default async function ContactPage() {
               <a
                 href={`mailto:${contact.email}`}
                 className={cn(
-                  "flex items-start gap-4 rounded-xl border border-line bg-surface-raised p-5",
+                  "flex items-start gap-4 border-b border-line py-5",
                   "shadow-subtle transition-[border-color,box-shadow,transform] duration-200",
                   "[transition-timing-function:var(--ease-standard)]",
                   "hover:-translate-y-0.5 hover:border-accent hover:shadow-float",
                 )}
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <span className="flex size-6 shrink-0 items-center justify-center text-accent">
                   <EnvelopeSimpleIcon size={22} aria-hidden="true" />
                 </span>
 
@@ -117,8 +117,8 @@ export default async function ContactPage() {
                 </span>
               </a>
 
-              <div className="flex items-start gap-4 rounded-xl border border-line bg-surface-raised p-5">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <div className="flex items-start gap-4 border-b border-line py-5">
+                <span className="flex size-6 shrink-0 items-center justify-center text-accent">
                   <MapPinIcon size={22} aria-hidden="true" />
                 </span>
 
@@ -133,8 +133,8 @@ export default async function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-xl border border-line bg-surface-raised p-5">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <div className="flex items-start gap-4 border-b border-line py-5">
+                <span className="flex size-6 shrink-0 items-center justify-center text-accent">
                   <ClockIcon size={22} aria-hidden="true" />
                 </span>
 
@@ -165,9 +165,9 @@ export default async function ContactPage() {
                 href={business.googleReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-4 rounded-xl border border-line bg-surface-raised p-5 transition-colors hover:border-accent-line"
+                className="group flex items-start gap-4 border-b border-line py-5 transition-colors hover:border-accent-line"
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <span className="flex size-6 shrink-0 items-center justify-center text-accent">
                   <StarIcon size={22} weight="fill" aria-hidden="true" />
                 </span>
 
@@ -207,7 +207,7 @@ export default async function ContactPage() {
                   <li key={item} className="flex items-start gap-2.5 text-[0.9375rem] text-ink">
                     <span
                       aria-hidden="true"
-                      className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                      className="mt-2 size-1.5 shrink-0 bg-accent"
                     />
                     {item}
                   </li>

@@ -89,16 +89,9 @@ export default function AboutPage() {
               <h2 className="font-display text-heading text-ink">How we work</h2>
 
               <ul className="mt-8 flex flex-col gap-8">
-                {principles.map((principle, index) => (
-                  <li key={principle.title} className="border-l-2 border-accent pl-6">
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-sm font-semibold tabular-nums text-accent"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <h3 className="mt-1.5 font-display text-subheading text-ink">
+                {principles.map((principle) => (
+                  <li key={principle.title} className="border-t-2 border-ink pt-5">
+                    <h3 className="font-display text-subheading text-ink">
                       {principle.title}
                     </h3>
 

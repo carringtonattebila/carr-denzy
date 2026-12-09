@@ -76,7 +76,7 @@ export function SiteFooter({
           </div>
 
           <nav aria-label="Services">
-            <h2 className="text-label uppercase text-ink-subtle">What we do</h2>
+            <h2 className="font-semibold text-ink">What we do</h2>
             <ul className="mt-4 flex flex-col">
               {services.slice(0, 6).map((service) => (
                 <li key={service.slug}>
@@ -92,7 +92,7 @@ export function SiteFooter({
           </nav>
 
           <nav aria-label="Company and account">
-            <h2 className="text-label uppercase text-ink-subtle">Company</h2>
+            <h2 className="font-semibold text-ink">Company</h2>
             <ul className="mt-4 flex flex-col">
               {[
                 { href: "/about", label: "About us" },

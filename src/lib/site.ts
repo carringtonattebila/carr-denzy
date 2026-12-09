@@ -111,7 +111,7 @@ export const services: ServiceDefinition[] = [
       "Water damage traced back to source",
     ],
     icon: "Wrench",
-    image: "/images/plumber.webp",
+    image: "/images/work-12.webp",
   },
   {
     slug: "gas-and-boilers",
@@ -130,7 +130,7 @@ export const services: ServiceDefinition[] = [
       "Gas leak detection",
     ],
     icon: "Flame",
-    image: "/images/gas-fuel.webp",
+    image: "/images/work-24.webp",
   },
   {
     slug: "heating",
@@ -149,7 +149,7 @@ export const services: ServiceDefinition[] = [
       "Cylinder and immersion repairs",
     ],
     icon: "Thermometer",
-    image: "/images/heater.webp",
+    image: "/images/work-14.webp",
   },
   {
     slug: "bathrooms-and-kitchens",
@@ -168,7 +168,7 @@ export const services: ServiceDefinition[] = [
       "Cloakroom and en-suite additions",
     ],
     icon: "Bathtub",
-    image: "/images/plumbing.webp",
+    image: "/images/work-32.webp",
   },
   {
     slug: "electrical",
@@ -187,7 +187,7 @@ export const services: ServiceDefinition[] = [
       "Outdoor and garden power",
     ],
     icon: "Lightning",
-    image: "/images/electrician.webp",
+    image: "/images/work-34.webp",
   },
   {
     slug: "building-repairs",
@@ -206,7 +206,7 @@ export const services: ServiceDefinition[] = [
       "Rendering and external repairs",
     ],
     icon: "Wall",
-    image: "/images/wall.webp",
+    image: "/images/work-16.webp",
   },
   {
     slug: "maintenance-contracts",
@@ -225,7 +225,7 @@ export const services: ServiceDefinition[] = [
       "Commercial washroom maintenance",
     ],
     icon: "Buildings",
-    image: "/images/house.webp",
+    image: "/images/work-28.webp",
   },
   {
     slug: "extensions-and-conversions",
@@ -244,7 +244,7 @@ export const services: ServiceDefinition[] = [
       "Project management and trade coordination",
     ],
     icon: "HouseLine",
-    image: "/images/extension.webp",
+    image: "/images/work-31.webp",
   },
 ];
 

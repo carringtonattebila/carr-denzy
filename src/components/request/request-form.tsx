@@ -327,7 +327,7 @@ export function RequestForm({
 
         <p className="container-prose mt-4 text-lg leading-relaxed text-ink">
           Your reference is{" "}
-          <strong className="font-mono tabular-nums text-accent-ink">
+          <strong className="tabular-nums text-accent-ink">
             {reference}
           </strong>
           . Quote it if you ring us. We have sent a copy to your email if you

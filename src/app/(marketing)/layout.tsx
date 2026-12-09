@@ -6,6 +6,10 @@ import { getClosureNotice } from "@/lib/closures";
 import { getBusiness } from "@/lib/business";
 import { localBusinessJsonLd } from "@/lib/site";
 import { getServices } from "@/lib/services";
+import type { Viewport } from "next";
+
+/** The public pages are white with the brand red; the app keeps its own colour. */
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default async function MarketingLayout({ children }: { children: React.ReactNode }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -24,7 +28,7 @@ export default async function MarketingLayout({ children }: { children: React.Re
   ]);
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="site flex min-h-dvh flex-col">
       <SiteHeader contact={contact} />
 
       <ClosureNotice notice={closure} contact={contact} />

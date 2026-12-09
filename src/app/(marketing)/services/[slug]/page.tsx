@@ -87,13 +87,13 @@ export default async function ServiceDetailPage({
               ) : null}
             </div>
 
-            <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-line bg-surface-raised p-10 shadow-subtle">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-line bg-surface-sunken">
               <Image
                 src={service.image}
                 alt=""
-                width={260}
-                height={260}
-                className="h-full w-full object-contain"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
               />
             </div>
           </div>

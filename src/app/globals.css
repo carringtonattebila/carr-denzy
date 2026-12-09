@@ -652,3 +652,87 @@
 .print-only {
   display: none;
 }
+
+/* ===========================================================================
+   The public site (.site): Carrdenzy's own red on white.
+
+   The app and the customer portal keep the warm tokens above. The public
+   pages had the same cream base, brick accent and espresso ink, which is the
+   palette AI tools reach for first when a brief says "trusted local trade",
+   along with soft rounded cards and big shadows. Here instead:
+
+   * Pure white page, neutral near-black ink, a light neutral grey for bands.
+   * The brand's real red, close to the original #fc2020 but dark enough to
+     carry white text (#d1131b: 5.5:1 with white, 5.0:1 on the grey band).
+     Red carries the phone band, the buttons and the closing block.
+   * One corner radius for everything: 4px. No soft shadows; edges are lines.
+   * No scroll fade-ins. The hero arrives once; the rest of the page is there.
+   =========================================================================== */
+.site {
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #f4f4f2;
+  --color-surface-inverse: #161514;
+
+  --color-line: #e4e3e0;
+  --color-line-strong: #c9c7c2;
+  --color-line-input: #8e8a84;
+
+  --color-ink: #161514;
+  --color-ink-muted: #5c5955;
+  --color-ink-subtle: #6a6660;
+  --color-ink-inverse: #ffffff;
+  --color-ink-inverse-strong: #ffffff;
+  --color-ink-inverse-muted: #ecebe9;
+  --color-ink-inverse-subtle: #d9d7d3;
+  --color-ink-inverse-faint: #b9b6b0;
+  --color-scrim: #121110;
+
+  --color-accent: #d1131b;
+  --color-accent-hover: #b8141a;
+  --color-accent-press: #a80f16;
+  --color-accent-soft: #fdeceb;
+  --color-accent-line: #f4c9c7;
+  --color-accent-ink: #8f0e14;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.25rem;
+
+  --shadow-subtle: none;
+  --shadow-raised: none;
+  --shadow-float: 0 1px 3px rgba(0, 0, 0, 0.22);
+  --shadow-lifted: none;
+
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+@layer utilities {
+  .site .reveal {
+    animation: none;
+  }
+}
+
+/* Public-site safety nets for small phones with large text. In the base
+   layer, so any grid-cols-* utility still wins. */
+@layer base {
+  .site .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site h1,
+  .site h2,
+  .site h3 {
+    overflow-wrap: break-word;
+  }
+}
+@layer base {
+  .site footer a > span,
+  .site footer li > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

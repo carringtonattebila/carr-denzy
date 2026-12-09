@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRightIcon, PhoneIcon } from "@phosphor-icons/react/dist/ssr";
 import { buttonClasses } from "@/components/ui/button";
-import { ServiceIcon } from "@/components/service-icon";
 import { getServices } from "@/lib/services";
 import { getBusiness } from "@/lib/business";
 import { cn } from "@/lib/cn";
@@ -47,29 +46,17 @@ export default async function ServicesPage() {
                   index % 2 === 1 && "md:[&>*:first-child]:order-2",
                 )}
               >
-                <div className="relative">
-                  <div
-                    className={cn(
-                      "flex aspect-[5/4] items-center justify-center overflow-hidden rounded-xl",
-                      "border border-line bg-surface-raised p-12 shadow-subtle",
-                    )}
-                  >
-                    <Image
-                      src={service.image}
-                      alt=""
-                      width={320}
-                      height={320}
-                      sizes="(min-width: 768px) 40vw, 80vw"
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-4 left-6 flex size-14 items-center justify-center rounded-lg bg-accent text-white shadow-float"
-                  >
-                    <ServiceIcon name={service.icon} size={28} weight="fill" />
-                  </span>
+                <div className="relative aspect-[5/4] overflow-hidden rounded-md border border-line bg-surface-sunken">
+                  {/* A real Carrdenzy job for each service. These were clip-art
+                      figures (a cartoon plumber, a heater icon), the clearest
+                      sign of a template site. */}
+                  <Image
+                    src={service.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
 
                 <div>
@@ -87,7 +74,7 @@ export default async function ServicesPage() {
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
+                          className="mt-2 size-1.5 shrink-0 bg-accent"
                         />
                         {example}
                       </li>

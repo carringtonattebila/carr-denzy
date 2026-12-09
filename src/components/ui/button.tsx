@@ -23,7 +23,7 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const base = [
   "relative inline-flex items-center justify-center gap-2",
-  "font-medium whitespace-nowrap select-none",
+  "font-medium whitespace-nowrap max-sm:whitespace-normal text-center select-none",
   "rounded-md border border-transparent",
   "transition-[background-color,border-color,color,box-shadow,transform] duration-200",
   "[transition-timing-function:var(--ease-standard)]",
