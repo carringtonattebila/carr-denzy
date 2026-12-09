@@ -135,7 +135,7 @@ export default async function ServiceDetailPage({
                 </h2>
 
                 <p className="container-prose mt-3 leading-relaxed text-ink">
-                  We do not quote a price over the phone for work we have not seen — a
+                  We do not quote a price over the phone for work we have not seen: a
                   number given blind is either padded to be safe or gets revised upwards
                   on the day, and neither is fair on you. Send photos, we will give you a
                   written quote with labour and parts listed separately, and that is the
@@ -153,7 +153,7 @@ export default async function ServiceDetailPage({
                 </h2>
 
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
-                  Describe it, attach a photo or two, and we will come back to you — usually
+                  Describe it, attach a photo or two, and we will come back to you, usually
                   the same working day.
                 </p>
 
@@ -177,7 +177,7 @@ export default async function ServiceDetailPage({
                 </a>
 
                 <p className="mt-5 border-t border-line pt-5 text-sm leading-relaxed text-ink-subtle">
-                  Emergency? Call rather than send a form — we monitor the phone outside
+                  Emergency? Call rather than send a form: we monitor the phone outside
                   office hours and the inbox less closely.
                 </p>
               </div>

@@ -60,7 +60,7 @@ export const business = {
      * The failure this line exists to prevent is somebody sitting by the phone
      * on a Sunday waiting for a reply that was never coming.
      */
-    sunday: "Closed — enquiries answered Monday",
+    sunday: "Closed, enquiries answered Monday",
   },
   established: 2004,
   credentials: [
@@ -120,7 +120,7 @@ export const services: ServiceDefinition[] = [
       "Gas Safe registered boiler servicing, repairs and replacements in Nottingham, plus landlord gas safety certificates. Price agreed first.",
     blurb: "Gas Safe registered. Servicing, repairs, replacements and landlord certificates.",
     description:
-      "All gas work is carried out by Gas Safe registered engineers, and we are accredited installers for Worcester and Bosch. If your boiler has locked out, we will diagnose it before quoting to replace it — a new boiler is not always the answer.",
+      "All gas work is carried out by Gas Safe registered engineers, and we are accredited installers for Worcester and Bosch. If your boiler has locked out, we will diagnose it before quoting to replace it, a new boiler is not always the answer.",
     examples: [
       "Annual boiler servicing",
       "Boiler fault-finding and repair",
@@ -139,7 +139,7 @@ export const services: ServiceDefinition[] = [
       "Central heating in Nottingham: radiators fitted and swapped, underfloor heating, system flushing and heating controls. Free quote.",
     blurb: "Radiators, underfloor heating, system flushing and controls that actually work.",
     description:
-      "Cold at the top, cold at the bottom, or one room that never warms up — each points at something different, and we will tell you which before doing any work. We balance and flush systems, replace radiators, and set controls so the heating runs when you are in.",
+      "Cold at the top, cold at the bottom, or one room that never warms up: each points at something different, and we will tell you which before doing any work. We balance and flush systems, replace radiators, and set controls so the heating runs when you are in.",
     examples: [
       "Power flushing and system cleaning",
       "Radiator replacement and rebalancing",

@@ -19,7 +19,7 @@ const principles = [
   },
   {
     title: "Written prices, line by line",
-    body: "Labour and parts listed separately, so you can see what you are paying for. The quoted figure is the figure, unless something turns up behind a wall that nobody could have known about — and you hear about that before we carry on.",
+    body: "Labour and parts listed separately, so you can see what you are paying for. The quoted figure is the figure, unless something turns up behind a wall that nobody could have known about, and you hear about that before we carry on.",
   },
   {
     title: "We finish what we opened",
@@ -113,7 +113,7 @@ export default function AboutPage() {
               <h2 className="font-display text-subheading text-ink">Where we work</h2>
               <p className="mt-2 leading-relaxed text-ink-muted">
                 {business.serviceAreas.join(", ")}. If you are just outside that, ring and
-                ask — we will tell you honestly whether it is worth our travelling.
+                ask. We will tell you honestly whether it is worth our travelling.
               </p>
             </div>
 
@@ -132,7 +132,7 @@ export default function AboutPage() {
 
               <p className="mt-3 leading-relaxed">
                 Emergency call-outs run outside those hours Monday to Saturday. We do not
-                attend on Sundays — if you send the form we will pick it up first thing
+                attend on Sundays. If you send the form we will pick it up first thing
                 Monday.
               </p>
             </div>
@@ -141,7 +141,7 @@ export default function AboutPage() {
               <h2 className="font-display text-subheading text-ink">Insurance</h2>
               <p className="mt-2 leading-relaxed text-ink-muted">
                 Public liability cover to £5m, and every gas engineer on the team carries a
-                current Gas Safe ID card. Ask to see it at the door — a genuine engineer
+                current Gas Safe ID card. Ask to see it at the door. A genuine engineer
                 will expect you to.
               </p>
             </div>

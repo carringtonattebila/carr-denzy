@@ -46,7 +46,7 @@ export default async function ContactPage() {
             <p className="container-prose mt-5 leading-relaxed text-ink-muted">
               For anything urgent, the phone is faster and someone will answer it. For
               everything else, sending photos through the job form gets you a more useful
-              answer than a phone call can — we can see what you are describing.
+              answer than a phone call can, because we can see what you are describing.
             </p>
 
             <div className="mt-10 flex flex-col gap-3">

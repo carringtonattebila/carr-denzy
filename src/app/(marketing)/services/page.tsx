@@ -27,7 +27,7 @@ export default async function ServicesPage() {
 
           <p className="container-prose mt-5 leading-relaxed text-ink-muted">
             Most jobs cross more than one trade. A leak behind a wall needs a plumber, a
-            plasterer and sometimes an electrician — and the usual result is three
+            plasterer and sometimes an electrician, and the usual result is three
             contractors, three quotes and a month of waiting. We do all of it.
           </p>
         </div>
