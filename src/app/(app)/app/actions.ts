@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { PITCH_MARK } from "@/lib/sales-pitch";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionUser, hasPermission, requireOwner, requireStaff } from "@/lib/auth";
 import { pushToOwners } from "@/lib/push";
@@ -103,6 +104,30 @@ function friendly(message: string | undefined, fallback: string): string {
 // It was a server action here, and the page called it while rendering — which
 // silently broke the page, because a server action revalidates paths and you
 // cannot revalidate the tree you are in the middle of rendering.
+
+/** Moves an enquiry the sales-pitch filter set aside back into the open enquiries. */
+export async function restoreEnquiry(formData: FormData): Promise<ActionResult> {
+  await requireStaff();
+  if (!(await hasPermission("manage_jobs"))) return NOT_ALLOWED;
+  const enquiryId = String(formData.get("enquiry_id") ?? "");
+  if (!enquiryId) return { ok: false, formError: "Missing enquiry." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("enquiries")
+    .update({ status: "read", decline_reason: null })
+    .eq("id", enquiryId)
+    .eq("status", "declined")
+    .like("decline_reason", `${PITCH_MARK}%`)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !data) return { ok: false, formError: "Could not move it back. Reload the page and try again." };
+  revalidatePath("/app/enquiries");
+  revalidatePath(`/app/enquiries/${enquiryId}`);
+  revalidatePath("/app", "layout");
+  return { ok: true };
+}
 
 export async function declineEnquiry(formData: FormData): Promise<ActionResult> {
   await requireStaff();

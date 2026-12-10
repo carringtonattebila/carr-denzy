@@ -6,7 +6,8 @@ import { ArrowRightIcon, BriefcaseIcon, ProhibitIcon } from "@phosphor-icons/rea
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/surface";
 import { FormError, TextAreaField } from "@/components/ui/field";
-import { convertEnquiry, declineEnquiry } from "@/app/(app)/app/actions";
+import { convertEnquiry, declineEnquiry, restoreEnquiry } from "@/app/(app)/app/actions";
+import { PITCH_MARK } from "@/lib/sales-pitch";
 import { cn } from "@/lib/cn";
 
 /**
@@ -63,6 +64,38 @@ export function EnquiryActions({
           Open the job
           <ArrowRightIcon size={17} weight="bold" aria-hidden="true" />
         </Link>
+      </Card>
+    );
+  }
+
+  if (status === "declined" && declineReason?.startsWith(PITCH_MARK)) {
+    const why = declineReason.slice(PITCH_MARK.length).trim();
+    return (
+      <Card tone="flat">
+        <h2 className="font-display text-subheading text-ink">Set aside as a sales pitch</h2>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+          This looked like someone selling a service rather than a customer with a job, so nobody was
+          alerted and no email went to them.{why ? ` ${why}` : ""}
+        </p>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+          If it is a real job, move it back and deal with it as normal.
+        </p>
+        <form
+          className="mt-4"
+          action={(formData) => {
+            setError(null);
+            startTransition(async () => {
+              const result = await restoreEnquiry(formData);
+              if (!result.ok) setError(result.formError ?? "Could not move it back.");
+            });
+          }}
+        >
+          <input type="hidden" name="enquiry_id" value={enquiryId} />
+          <Button type="submit" variant="secondary" fullWidth loading={isPending}>
+            It&apos;s a real job: move it back
+          </Button>
+        </form>
+        <FormError message={error} />
       </Card>
     );
   }

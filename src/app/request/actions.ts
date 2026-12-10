@@ -9,6 +9,7 @@ import { getMyClient } from "@/lib/auth";
 import { getServiceBySlug } from "@/lib/services";
 import { getBusiness } from "@/lib/business";
 import { storageKey } from "@/lib/storage-key";
+import { PITCH_MARK, salesPitchReason } from "@/lib/sales-pitch";
 
 /** The business phone for error messages, from settings so it never goes stale. */
 async function ourPhone(): Promise<string> {
@@ -85,6 +86,10 @@ export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> 
 
   const input = parsed.data;
 
+  // People selling SEO, websites or leads through the quote form. Saved, but
+  // set aside without buzzing anyone's phone; one tap moves it back.
+  const pitch = salesPitchReason({ description: input.description, fullName: input.full_name, email: input.email });
+
   // --- 4. Persist -------------------------------------------------------
   try {
     const admin = createAdminClient();
@@ -124,7 +129,8 @@ export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> 
         city: input.city || null,
         postcode: input.postcode || null,
         preferred_dates: input.preferred_dates || null,
-        status: "new",
+        status: pitch ? "declined" : "new",
+        decline_reason: pitch ? `${PITCH_MARK} ${pitch}` : null,
         source_ip_hash: subject,
       })
       .select("id, reference")
@@ -138,6 +144,10 @@ export async function submitEnquiry(formData: FormData): Promise<EnquiryResult> 
           `Something went wrong at our end and your request was not saved. Nothing you typed has been lost — try again, or call ${await ourPhone()}.`,
       };
     }
+
+    // A sales pitch gets the normal "thanks" on screen and nothing else: no
+    // account, no confirmation email, no alert. Photos are not linked either.
+    if (pitch) return { ok: true, reference: enquiry.reference };
 
     // --- 4b. Attach it to the person's account, if they have one ---------
     //

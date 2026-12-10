@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/states";
 import { createClient } from "@/lib/supabase/server";
 import { formatRelative } from "@/lib/dates";
 import { cn } from "@/lib/cn";
+import { PITCH_MARK } from "@/lib/sales-pitch";
 
 export const metadata: Metadata = { title: "Enquiries", robots: { index: false } };
 
@@ -20,7 +21,7 @@ export default async function EnquiriesPage() {
   const { data: enquiries } = await supabase
     .from("enquiries")
     .select(
-      "id, reference, full_name, email, phone, description, urgency, status, postcode, service_label, created_at",
+      "id, reference, full_name, email, phone, description, urgency, status, postcode, service_label, created_at, decline_reason",
     )
     .order("created_at", { ascending: false });
 
@@ -101,6 +102,7 @@ type EnquiryRowData = {
   description: string;
   urgency: "emergency" | "soon" | "flexible";
   status: "new" | "read" | "converted" | "declined";
+  decline_reason?: string | null;
   postcode: string | null;
   service_label: string | null;
   created_at: string;
@@ -141,7 +143,7 @@ function EnquiryRow({ enquiry, muted = false }: { enquiry: EnquiryRowData; muted
             <UrgencyBadge urgency={enquiry.urgency} />
 
             {enquiry.status === "converted" ? <Badge tone="positive">Made a job</Badge> : null}
-            {enquiry.status === "declined" ? <Badge tone="neutral">Declined</Badge> : null}
+            {enquiry.status === "declined" ? <Badge tone="neutral">{enquiry.decline_reason?.startsWith(PITCH_MARK) ? "Sales pitch" : "Declined"}</Badge> : null}
             {isUnread ? <span className="sr-only">Unread</span> : null}
           </span>
 
