@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Geist_Mono, Public_Sans, Zilla_Slab } from "next/font/google";
 import "./globals.css";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 /**
  * Fonts. Chosen for a Nottingham plumber and builder, not for "a website":
@@ -163,6 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );
