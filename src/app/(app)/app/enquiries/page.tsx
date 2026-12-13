@@ -18,14 +18,21 @@ export default async function EnquiriesPage() {
   await requirePermission("manage_jobs");
   const supabase = await createClient();
 
-  const { data: enquiries } = await supabase
+  const { data: enquiries, error } = await supabase
     .from("enquiries")
     .select(
       "id, reference, full_name, email, phone, description, urgency, status, postcode, service_label, created_at, decline_reason",
     )
     .order("created_at", { ascending: false });
 
+  if (error) throw new Error("Could not load enquiries. Please try again.");
   const all = enquiries ?? [];
+  const isFiltered = (item: EnquiryRowData) =>
+    item.status === "declined" && item.decline_reason?.startsWith(PITCH_MARK);
+  const filtered = all.filter(isFiltered);
+  const since = new Date().getTime() - 30 * 24 * 60 * 60 * 1000;
+  const recent = all.filter((item) => !isFiltered(item) && Date.parse(item.created_at) >= since);
+  const converted = recent.filter((item) => item.status === "converted").length;
 
   // Emergencies first, then oldest within each band — an emergency that came
   // in two hours ago outranks a flexible one from ten minutes ago
@@ -39,7 +46,7 @@ export default async function EnquiriesPage() {
     });
 
   const closed = all.filter(
-    (enquiry) => enquiry.status === "converted" || enquiry.status === "declined",
+    (enquiry) => enquiry.status === "converted" || (enquiry.status === "declined" && !isFiltered(enquiry)),
   );
 
   return (
@@ -58,6 +65,13 @@ export default async function EnquiriesPage() {
         />
       ) : (
         <div className="flex flex-col gap-10">
+          <section>
+            <h2 className="text-label uppercase text-ink-subtle">Last 30 days</h2>
+            <p className="mt-2 text-ink">
+              {recent.length} website {recent.length === 1 ? "request" : "requests"} received, {converted} turned into jobs.
+            </p>
+            <p className="text-sm text-ink-muted">Excludes suspected sales pitches.</p>
+          </section>
           {open.length > 0 ? (
             <section>
               <h2 className="text-label uppercase text-ink-subtle">
@@ -73,10 +87,25 @@ export default async function EnquiriesPage() {
             <EmptyState
               icon={<TrayIcon size={28} weight="duotone" />}
               title="Inbox clear"
-              description="Every enquiry has been dealt with. New ones will appear here."
+              description="No open enquiries."
             />
           )}
 
+          {filtered.length > 0 ? (
+            <details>
+              <summary className="cursor-pointer font-semibold text-ink">
+                Review suspected sales pitches ({filtered.length})
+              </summary>
+              <p className="mt-2 text-ink-muted">
+                These requests skipped alerts. Open any genuine job to move it back to the inbox.
+              </p>
+              <ul className="mt-4 flex flex-col gap-3">
+                {filtered.map((enquiry) => (
+                  <EnquiryRow key={enquiry.id} enquiry={enquiry} />
+                ))}
+              </ul>
+            </details>
+          ) : null}
           {closed.length > 0 ? (
             <section>
               <h2 className="text-label uppercase text-ink-subtle">Dealt with</h2>

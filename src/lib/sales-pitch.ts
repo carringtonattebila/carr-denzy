@@ -27,7 +27,6 @@ const STRONG: [RegExp, string][] = [
 ];
 
 const WEAK: RegExp[] = [
-  /i (came across|found|was (looking at|on)|visited) your (web)?site/i,
   /your (web)?site/i,
   /\b(grow|boost|scale) your business\b/i,
   /\b(partnership|collaborat\w*|proposal|offer you|free (audit|consultation|trial))\b/i,
@@ -37,7 +36,7 @@ const WEAK: RegExp[] = [
 
 /** Words a real customer uses about a real job. */
 const JOB =
-  /\b(leak\w*|drip\w*|boilers?|showers?|toilets?|loo|taps?|radiators?|pipes?|pipework|drains?|blocked|bath|baths|bathrooms?|basins?|sinks?|cisterns?|heating|hot water|water|valves?|tanks?|flush\w*|kitchens?|cylinders?|pressure|burst|install\w*|fit|fitted|fitting|replac\w*|repair\w*|quote|quotes|gas|extensions?|build\w*|roof\w*|plaster\w*|brick\w*|walls?|floor\w*|tiles?|tiling|loft|conversion|renovat\w*|damp|electrics?|wiring)\b/i;
+  /\b(stopcocks?|leak\w*|drip\w*|boilers?|showers?|toilets?|loo|taps?|radiators?|pipes?|pipework|drains?|blocked|bath|baths|bathrooms?|basins?|sinks?|cisterns?|heating|hot water|water|valves?|tanks?|flush\w*|kitchens?|cylinders?|pressure|burst|install\w*|fit|fitted|fitting|replac\w*|repair\w*|quote|quotes|gas|extensions?|build\w*|roof\w*|plaster\w*|brick\w*|walls?|floor\w*|tiles?|tiling|loft|conversion|renovat\w*|damp|electrics?|wiring)\b/i;
 
 /** Returns a short reason when the enquiry looks like a sales pitch, or null. */
 export function salesPitchReason(text: { description: string; fullName?: string; email?: string }): string | null {

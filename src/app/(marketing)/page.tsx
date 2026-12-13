@@ -117,21 +117,27 @@ export default async function HomePage() {
               </p>
 
               <h1 className="mt-4 font-display text-[clamp(2.6rem,7.5vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.015em] text-ink [overflow-wrap:break-word] hyphens-auto">
-                Plumbers and builders you can actually get hold&nbsp;of.
+                Plumbing, heating and building repairs in Nottingham
               </h1>
             </div>
 
             <div>
               <p className="text-[1.0625rem] leading-relaxed text-ink-muted sm:text-lg">
-                We work across Nottingham. Send a photo of the problem and we will tell
-                you what it needs and what it costs, before anyone comes out.
+                From a leaking pipe to the wall it damaged, we can handle both repairs.
+                Send a photo for a written quote or call for urgent help.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link href="/request" className={cn(buttonClasses({ size: "lg" }), "whitespace-normal text-center")}>
-                  Describe the problem
+                  Get a written quote
                   <ArrowRightIcon size={19} weight="bold" aria-hidden="true" />
                 </Link>
+                <a
+                  className="inline-flex min-h-11 items-center justify-center font-semibold text-ink underline underline-offset-4"
+                  href={googleReviews?.mapsUrl || "https://www.google.com/maps/search/?api=1&query=Carrdenzy+Heating+%26+Gas+Nottingham"}
+                >
+                  Read our Google reviews
+                </a>
               </div>
 
               <ul className="mt-7 flex flex-col gap-2">
