@@ -128,10 +128,10 @@ export function SiteFooter({
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <li>
               <Link
-                href="/privacy"
+                href="/privacy#analytics"
                 className="flex min-h-11 items-center text-sm text-ink-subtle hover:text-ink hover:underline hover:underline-offset-4"
               >
-                Privacy
+                Privacy and analytics
               </Link>
             </li>
             <li>

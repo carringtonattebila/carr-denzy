@@ -1,3 +1,4 @@
+import { AnalyticsChoice } from "@/components/site-analytics";
 import type { Metadata } from "next";
 import { business } from "@/lib/site";
 import { getBusiness } from "@/lib/business";
@@ -27,7 +28,7 @@ export default async function PrivacyPage() {
         <div className="container-prose">
           <h1 className="font-display text-title text-ink">Privacy policy</h1>
 
-          <p className="mt-4 text-sm text-ink-subtle">Last updated: 10 August 2026</p>
+          <p className="mt-4 text-sm text-ink-subtle">Last updated: 13 December 2026</p>
 
           <div className="mt-10 flex flex-col gap-8 leading-relaxed text-ink">
             <section>
@@ -60,8 +61,7 @@ export default async function PrivacyPage() {
                 <li>
                   <strong className="text-ink">Automatically:</strong> a one-way hash of
                   your IP address when you submit the enquiry form, kept for 24 hours to
-                  stop the form being abused. We do not store the address itself, and there
-                  is no advertising or analytics tracking on this site.
+                  stop the form being abused. We do not store the address itself.
                 </li>
               </ul>
             </section>
@@ -110,14 +110,21 @@ export default async function PrivacyPage() {
               </p>
             </section>
 
-            <section>
-              <h2 className="font-display text-subheading">Cookies</h2>
+            <section id="analytics" className="scroll-mt-28">
+              <h2 className="font-display text-subheading">Cookies and website analytics</h2>
               <p className="mt-2 text-ink-muted">
-                This site sets one cookie, and only once you sign in: the session cookie
-                that keeps you signed in. It is strictly necessary for the service to work,
-                so it does not require your consent and there is no cookie banner. We use no
-                analytics, advertising or tracking cookies of any kind.
+                We use essential cookies to keep you signed in. We use Vercel Web Analytics
+                to understand which public pages people visit and how often they tap contact
+                links, so we can improve the website. Reports can include referring sites,
+                approximate location and device type. A tap does not tell us whether you got in touch.
               </p>
+              <p className="mt-2 text-ink-muted">
+                Analytics uses no cookies. We exclude account pages, quotes, invoices and form
+                contents. You can switch analytics off here at any time. We remember that choice
+                in this browser until you switch it back on or clear site data. If browser
+                storage is blocked, analytics stays off.
+              </p>
+              <AnalyticsChoice />
             </section>
 
             <section className="rounded-lg border border-caution/30 bg-caution-soft p-5">
