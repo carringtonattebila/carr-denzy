@@ -52,7 +52,16 @@ export default async function QuotesPage() {
       .order("created_at", { ascending: false }),
   ]);
 
-  const all = quotes ?? [];
+  const all = (quotes ?? []).map((quote) =>
+    quote.status === "sent" && isPast(quote.valid_until)
+      ? { ...quote, status: "expired" as const }
+      : quote,
+  );
+  const threeDaysAgo = new Date().getTime() - 72 * 60 * 60 * 1000;
+  const followUp = new Set(
+    all.filter((quote) => quote.status === "sent" && quote.sent_at && Date.parse(quote.sent_at) <= threeDaysAgo)
+      .map((quote) => quote.id),
+  );
   const closed = all.filter((quote) => ["declined", "expired", "withdrawn"].includes(quote.status));
 
   const openValue = all
@@ -91,6 +100,12 @@ export default async function QuotesPage() {
             </div>
           ) : null}
 
+          {followUp.size > 0 ? (
+            <p className="font-medium text-ink">
+              {followUp.size} {followUp.size === 1 ? "quote has" : "quotes have"} been waiting
+              at least three days. Check for a reply before following up.
+            </p>
+          ) : null}
           {groups.map((group) => {
             const rows = all.filter((quote) => group.statuses.includes(quote.status));
             if (rows.length === 0) return null;
@@ -107,7 +122,7 @@ export default async function QuotesPage() {
 
                 <ul className="mt-4 flex flex-col gap-3">
                   {rows.map((quote) => (
-                    <QuoteRow key={quote.id} quote={quote} />
+                    <QuoteRow key={quote.id} quote={quote} followUp={followUp.has(quote.id)} />
                   ))}
                 </ul>
               </section>
@@ -148,7 +163,7 @@ type QuoteRowData = {
   job: { id: string; title: string } | null;
 };
 
-function QuoteRow({ quote, muted = false }: { quote: QuoteRowData; muted?: boolean }) {
+function QuoteRow({ quote, muted = false, followUp = false }: { quote: QuoteRowData; muted?: boolean; followUp?: boolean }) {
   const lapsing = quote.status === "sent" && isPast(quote.valid_until);
 
   return (
@@ -168,6 +183,7 @@ function QuoteRow({ quote, muted = false }: { quote: QuoteRowData; muted?: boole
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <span className="font-medium text-ink">{quote.job?.title ?? "Job removed"}</span>
             <QuoteStatusBadge status={quote.status} />
+            {followUp ? <span className="text-sm font-semibold text-ink">Follow up</span> : null}
           </span>
 
           {quote.client ? (

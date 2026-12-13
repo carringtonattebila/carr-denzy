@@ -614,7 +614,7 @@ export async function sendPaymentReceipt(
   // happy customer is most likely to say so. Only then: a review request on a
   // part payment reads as asking for praise before the work is settled.
   const reviewHtml = settled
-    ? `<p style="margin:24px 0 8px;font-size:15px;line-height:1.6;">If you were happy with the work, a Google review would mean a lot. It takes a minute and helps people nearby find us.</p>
+    ? `<p style="margin:24px 0 8px;font-size:15px;line-height:1.6;">How did the job go? A short Google review about the work we did helps local customers choose a tradesperson.</p>
      <p style="margin:0 0 8px;font-size:15px;line-height:1.6;"><a href="${business.googleReviewUrl}" style="color:#be4a33;font-weight:600;">Leave a Google review</a></p>`
     : "";
 
@@ -644,7 +644,7 @@ export async function sendPaymentReceipt(
     "",
     `See the invoice: ${siteUrl()}/invoices/view/${invoiceId}`,
     ...(settled
-      ? ["", `Happy with the work? A Google review helps people nearby find us: ${business.googleReviewUrl}`]
+      ? ["", `How did the job go? Share your experience on Google: ${business.googleReviewUrl}`]
       : []),
     "",
     `Carrdenzy Heating & Gas · ${await businessPhone()}`,
