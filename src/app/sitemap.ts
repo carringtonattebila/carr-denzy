@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/request`, lastModified, changeFrequency: "yearly", priority: 0.9 },
     { url: `${base}/work`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/areas`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/about`, lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: `${base}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
     // Privacy and terms are left out on purpose: they carry a noindex tag, and

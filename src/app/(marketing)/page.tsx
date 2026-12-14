@@ -526,7 +526,7 @@ export default async function HomePage() {
                 <ShieldCheckIcon size={20} className="mt-0.5 shrink-0 text-white" aria-hidden="true" />
                 <div>
                   <dt className="font-semibold text-white">Where we work</dt>
-                  <dd className="mt-0.5 text-sm text-white">{business.serviceAreas.join(" · ")}</dd>
+                  <dd className="mt-0.5 text-sm text-white"><Link href="/areas" className="underline underline-offset-4">Nottingham and nearby areas</Link></dd>
                 </div>
               </div>
             </dl>

@@ -112,8 +112,8 @@ export default function AboutPage() {
             <div>
               <h2 className="font-display text-subheading text-ink">Where we work</h2>
               <p className="mt-2 leading-relaxed text-ink-muted">
-                {business.serviceAreas.join(", ")}. If you are just outside that, ring and
-                ask. We will tell you honestly whether it is worth our travelling.
+                We cover Nottingham and nearby areas. For larger projects we can travel
+                further by arrangement. <Link href="/areas" className="underline">Check coverage</Link>
               </p>
             </div>
 

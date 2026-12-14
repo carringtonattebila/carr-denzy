@@ -45,7 +45,7 @@ export const business = {
     region: "Nottinghamshire",
     country: "GB",
   },
-  serviceAreas: ["Nottingham", "Nottinghamshire", "Derbyshire", "Leicestershire"],
+  serviceAreas: ["Nottingham", "Gedling"],
   hours: {
     weekdays: "8:00am – 8:00pm",
     saturday: "8:00am – 8:00pm",

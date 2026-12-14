@@ -30,7 +30,7 @@ export function SiteFooter({
 
             <p className="container-prose mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
               Gas Safe registered plumbers and builders working across Nottingham and the
-              surrounding counties since {business.established}.
+              surrounding areas since {business.established}.
             </p>
 
             <div className="mt-6 flex flex-col gap-3">
@@ -96,6 +96,7 @@ export function SiteFooter({
             <ul className="mt-4 flex flex-col">
               {[
                 { href: "/about", label: "About us" },
+                { href: "/areas", label: "Areas we cover" },
                 { href: "/work", label: "Our work" },
                 { href: "/contact", label: "Contact" },
                 { href: "/request", label: "Request a job" },

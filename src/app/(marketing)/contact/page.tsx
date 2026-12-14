@@ -128,7 +128,7 @@ export default async function ContactPage() {
                     {business.address.city}, {business.address.region}
                   </address>
                   <p className="mt-2 text-sm text-ink-subtle">
-                    Covering {business.serviceAreas.join(", ")}
+                    <Link href="/areas" className="underline">Local call-outs and larger projects further afield</Link>
                   </p>
                 </div>
               </div>
