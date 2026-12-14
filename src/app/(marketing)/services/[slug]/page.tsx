@@ -11,6 +11,21 @@ import { cn } from "@/lib/cn";
 
 // The services known at build time are static pages; one the owner adds later
 // is rendered on first visit and cached the same way.
+const requests: Partial<Record<string, { title: string; problems: string[] }>> = {
+  "gas-and-boilers": {
+    title: "Boiler Repairs & Servicing in Nottingham",
+    problems: ["My boiler has stopped working", "I need a boiler service", "I have no hot water"],
+  },
+  "heating": {
+    title: "Central Heating & Radiator Repairs in Nottingham",
+    problems: ["One radiator stays cold", "The heating will not come on", "I need a radiator replaced"],
+  },
+  "leaks-and-repairs": {
+    title: "Leaking Pipe & Plumbing Repairs in Nottingham",
+    problems: ["A pipe is leaking", "My tap drips", "I have a blocked drain"],
+  },
+};
+
 export async function generateStaticParams() {
   return (await getServices()).map((service) => ({ slug: service.slug }));
 }
@@ -29,7 +44,7 @@ export async function generateMetadata({
     // Each service page is a separate landing target for searches like
     // "boiler repair Nottingham", so each needs its own canonical.
     alternates: { canonical: `/services/${service.slug}` },
-    title: service.name,
+    title: requests[slug]?.title ?? `${service.name} in Nottingham`,
     description: service.metaDescription,
     openGraph: {
       title: `${service.name} in Nottingham · Carrdenzy`,
@@ -73,11 +88,33 @@ export default async function ServiceDetailPage({
                 <ServiceIcon name={service.icon} size={28} weight="fill" />
               </span>
 
-              <h1 className="mt-6 font-display text-title text-ink">{service.name}</h1>
+              <h1 className="mt-6 font-display text-title text-ink">{requests[slug]?.title ?? service.name}</h1>
 
               <p className="container-prose mt-4 text-lg leading-relaxed text-ink-muted">
                 {service.blurb}
               </p>
+              <div className="mt-6">
+                <a href={contact.phoneHref} className="inline-flex min-h-11 items-center font-bold underline underline-offset-4">
+                  Urgent job? Call {contact.phone}
+                </a>
+                {requests[slug] && (
+                  <>
+                    <h2 className="mt-3 font-bold">Start a quote with your problem</h2>
+                    <p className="mt-1 text-sm">Choose one to fill in the first part of your request. You can edit it before sending.</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {requests[slug].problems.map((problem) => (
+                        <Link
+                          key={problem}
+                          href={{ pathname: "/request", query: { service: slug, problem } }}
+                          className="inline-flex min-h-11 items-center rounded-lg border border-current px-4 py-2 text-sm font-semibold hover:underline"
+                        >
+                          {problem}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
 
               {service.fromPrice ? (
                 <p className="mt-5 inline-flex items-baseline gap-2 rounded-full border border-line bg-surface-raised px-4 py-2 text-ink">
