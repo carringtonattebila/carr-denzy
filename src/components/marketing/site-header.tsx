@@ -165,7 +165,9 @@ export function SiteHeader({ contact }: { contact: BusinessContact }) {
             {/* "Request" alone on the narrowest phones, so the menu button
                 is not pushed off a 320px screen. */}
             <Link href="/request" className={cn(buttonClasses({ size: "sm" }), "max-[359px]:px-3")}>
-              Request<span className="max-[359px]:hidden">&nbsp;a job</span>
+              <span>
+                Request<span className="max-[359px]:hidden">&nbsp;a job</span>
+              </span>
             </Link>
 
             <button
