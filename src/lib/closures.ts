@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createPublicClient } from "@/lib/supabase/public";
-import { formatDate, todayInLondon } from "@/lib/dates";
+import { addDays, formatDayHeading, todayInLondon } from "@/lib/dates";
 
 /**
  * Whether the business is currently shut, or about to be.
@@ -15,6 +15,8 @@ export interface ClosureNotice {
   active: boolean;
   startsOn: string;
   endsOn: string;
+  /** The date on the calendar tile: the first day off, or once away, the first day back. */
+  tileDate: string;
   reason: string | null;
   emergenciesOnly: boolean;
   /** Ready-to-render sentence. Keeps every surface saying the same thing. */
@@ -36,29 +38,54 @@ export async function getClosureNotice(): Promise<ClosureNotice | null> {
   const row = data?.[0];
   if (!row) return null;
 
-  const backOn = formatDate(row.ends_on);
+  // `ends_on` is the last day away, so the first day back is the one after it.
+  const backDate = addDays(row.ends_on, 1);
+  const backOn = formatDayHeading(backDate).replace(",", "");
 
   const headline = row.is_active
-    ? row.reason
-      ? `We are away — ${row.reason}`
-      : "We are away at the moment"
-    : row.reason
-      ? `We are away from ${formatDate(row.starts_on)} — ${row.reason}`
-      : `We are away from ${formatDate(row.starts_on)}`;
+    ? `Closed today, back ${backOn}`
+    : `Closed ${closedRange(row.starts_on, row.ends_on)}`;
 
-  const detail = row.emergencies_only
-    ? `Back on ${backOn}. We are still picking up genuine emergencies — ring rather than send a request, and it will get looked at.`
-    : `Back on ${backOn}. Send a request and we will answer it as soon as we are back — nothing gets lost.`;
+  const detail = [
+    row.reason ? sentence(row.reason) : null,
+    row.is_active ? null : `Back ${backOn}.`,
+    row.emergencies_only
+      ? "Still here for emergencies, just ring."
+      : "Send a request and we will reply when we are back.",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return {
     active: row.is_active,
     startsOn: row.starts_on,
     endsOn: row.ends_on,
+    tileDate: row.is_active ? backDate : row.starts_on,
     reason: row.reason,
     emergenciesOnly: row.emergencies_only,
     headline,
     detail,
   };
+}
+
+/** "25 December", "25 and 26 December", "25 December to 2 January". */
+function closedRange(startsOn: string, endsOn: string): string {
+  if (startsOn === endsOn) return longDay(startsOn);
+  const sameMonth = startsOn.slice(0, 7) === endsOn.slice(0, 7);
+  const first = sameMonth ? String(Number(startsOn.slice(8))) : longDay(startsOn);
+  const joiner = addDays(startsOn, 1) === endsOn ? "and" : "to";
+  return `${first} ${joiner} ${longDay(endsOn)}`;
+}
+
+/** "25 December", without the weekday or the year. */
+function longDay(dateOnly: string): string {
+  return formatDayHeading(dateOnly).replace(/^\D+/, "");
+}
+
+/** The owner's own words, ended with a full stop if they left it off. */
+function sentence(text: string): string {
+  const trimmed = text.trim();
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
 /** Every date in a closure, for marking the diary. */
